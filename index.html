@@ -2,63 +2,147 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hacker Lab</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACKOUT | Hacker Lab</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>HACKER LAB</h1>
-            <p>ADVANCED SECURITY SYSTEM</p>
-            <span>● SISTEMA ONLINE</span>
-        </header>
+<div class="background-grid"></div>
 
-        <section class="cards">
-            <div class="card">
-                <h3>TENTATIVAS</h3>
-                <h2 id="attempts">0</h2>
+<header class="topbar">
+    <div class="logo">BLACK<span>OUT</span></div>
+    <div class="online"><i></i> SYSTEM ONLINE</div>
+    <div class="version">SECURITY LAB v3.0</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="tag">◈ CYBERSECURITY SIMULATION</div>
+        <h1>ACCESS <span>DENIED?</span></h1>
+        <p>Um sistema protegido. Um desafio. Você consegue descobrir o código?</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <small>TENTATIVAS</small>
+            <strong id="attempts">0</strong>
+        </div>
+        <div class="stat">
+            <small>ACESSOS NEGADOS</small>
+            <strong id="blocked">0</strong>
+        </div>
+        <div class="stat">
+            <small>PONTUAÇÃO</small>
+            <strong id="score">1000</strong>
+        </div>
+        <div class="stat">
+            <small>STATUS</small>
+            <strong class="safe">PROTEGIDO</strong>
+        </div>
+    </section>
+
+    <section class="main-grid">
+
+        <div class="panel challenge">
+            <div class="panel-title">
+                <span>01 / AUTHENTICATION</span>
+                <span class="red">● RESTRICTED</span>
             </div>
 
-            <div class="card">
-                <h3>BLOQUEIOS</h3>
-                <h2 id="blocked">0</h2>
+            <div class="lock">◈</div>
+
+            <h2>QUEBRE O DESAFIO</h2>
+            <p class="description">
+                O código de acesso possui três partes.
+                Resolva as pistas para descobrir a combinação.
+            </p>
+
+            <div class="clue">
+                <small>PISTA 01</small>
+                <p>O nome de uma famosa constelação associada a um caçador.</p>
             </div>
 
-            <div class="card">
-                <h3>STATUS</h3>
-                <h2>SEGURO</h2>
+            <div class="clue">
+                <small>PISTA 02</small>
+                <p>O número de dias da semana.</p>
             </div>
-        </section>
 
-        <section class="card challenge">
-            <h3>DESAFIO DE SENHA</h3>
-            <input type="password" id="password"
-            placeholder="Digite a senha">
+            <div class="clue">
+                <small>PISTA 03</small>
+                <p>Uma figura geométrica tem 3 lados. Multiplique por 3.</p>
+            </div>
 
-            <button onclick="checkPassword()">
-                TESTAR ACESSO
+            <input
+                id="password"
+                type="text"
+                placeholder="DIGITE O CÓDIGO..."
+                autocomplete="off"
+            >
+
+            <button id="accessButton" onclick="checkPassword()">
+                VERIFICAR ACESSO <span>→</span>
             </button>
 
-            <p id="result"></p>
-        </section>
+            <button class="hint-button" onclick="showHint()">
+                SOLICITAR DICA
+            </button>
 
-        <section class="terminal">
-            <h3>TERMINAL</h3>
-            <div id="logs">
-                <p>> Sistema iniciado...</p>
-                <p>> Firewall ativo...</p>
-                <p>> Aguardando atividade...</p>
+            <p id="hint" class="hint"></p>
+            <p id="result" class="result"></p>
+        </div>
+
+        <div class="right-column">
+
+            <div class="panel">
+                <div class="panel-title">
+                    <span>02 / SECURITY STATUS</span>
+                    <span class="green">ACTIVE</span>
+                </div>
+
+                <div class="security">
+                    <div class="shield">⬡</div>
+                    <h3>FIREWALL ACTIVE</h3>
+                    <p>Sistema de teste protegido</p>
+                </div>
+
+                <div class="bar">
+                    <div></div>
+                </div>
+                <small>INTEGRIDADE DO SISTEMA: 100%</small>
             </div>
-        </section>
 
-        <button onclick="simulate()">SIMULAR INVASÃO</button>
+            <div class="panel">
+                <div class="panel-title">
+                    <span>03 / LIVE TERMINAL</span>
+                    <span class="green">● LIVE</span>
+                </div>
+                <div id="logs" class="terminal">
+                    <p>> Inicializando BLACKOUT...</p>
+                    <p>> Firewall carregado.</p>
+                    <p>> Aguardando participante...</p>
+                </div>
+            </div>
 
-        <footer>HACKER LAB © 2026</footer>
-    </div>
+        </div>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="panel bottom-panel">
+        <div>
+            <span class="green">●</span> MODO LABORATÓRIO
+        </div>
+        <p>Ambiente fictício de treinamento em segurança digital.</p>
+    </section>
+
+</main>
+
+<footer>
+    BLACKOUT SECURITY LAB © 2026
+    <p>LEARN • TEST • PROTECT</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
